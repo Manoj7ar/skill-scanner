@@ -291,7 +291,8 @@ class SkillValidator:
                 )
             )
         else:
-            name = str(metadata["name"])
+            # An empty YAML value (``name:``) loads as None, not as text.
+            name = "" if metadata["name"] is None else str(metadata["name"])
             if len(name) < 1 or len(name) > 64:
                 result.errors.append(
                     ValidationError(
@@ -328,7 +329,7 @@ class SkillValidator:
                 )
             )
         else:
-            desc = str(metadata["description"])
+            desc = "" if metadata["description"] is None else str(metadata["description"])
             if not desc.strip():
                 result.errors.append(
                     ValidationError(

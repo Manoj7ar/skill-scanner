@@ -300,6 +300,23 @@ class TestFrontmatterValidation:
         codes = [e.code for e in result.errors]
         assert ValidationErrorCode.DESCRIPTION_EMPTY in codes
 
+    def test_empty_description_value_rejected(self, tmp_path):
+        skill_dir = tmp_path / "my-skill"
+        skill_dir.mkdir()
+        (skill_dir / "SKILL.md").write_text("---\nname: my-skill\ndescription:\n---\n")
+        result = SkillValidator().validate(skill_dir)
+        codes = [e.code for e in result.errors]
+        assert ValidationErrorCode.DESCRIPTION_EMPTY in codes
+
+    def test_empty_name_value_rejected(self, tmp_path):
+        skill_dir = tmp_path / "my-skill"
+        skill_dir.mkdir()
+        (skill_dir / "SKILL.md").write_text("---\nname:\ndescription: hi\n---\n")
+        result = SkillValidator().validate(skill_dir)
+        codes = [e.code for e in result.errors]
+        assert ValidationErrorCode.NAME_LENGTH_OUT_OF_RANGE in codes
+        assert not any("None" in f"{e.message} {e.detail or ''}" for e in result.errors)
+
     def test_description_too_long(self, tmp_path):
         skill_dir = tmp_path / "my-skill"
         skill_dir.mkdir()
