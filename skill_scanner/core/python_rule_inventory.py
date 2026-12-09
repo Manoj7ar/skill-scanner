@@ -152,6 +152,25 @@ _IMPLEMENTATIONS = {
             ThreatCategory.POLICY_VIOLATION,
             Severity.INFO,
         ),
+        # Behavioral cross-file findings use BEHAVIOR_CROSSFILE_<correlation type>.
+        _implementation(
+            "BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN",
+            "behavioral",
+            ThreatCategory.DATA_EXFILTRATION,
+            Severity.CRITICAL,
+        ),
+        _implementation(
+            "BEHAVIOR_CROSSFILE_CREDENTIAL_NETWORK_SEPARATION",
+            "behavioral",
+            ThreatCategory.DATA_EXFILTRATION,
+            Severity.HIGH,
+        ),
+        _implementation(
+            "BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION",
+            "behavioral",
+            ThreatCategory.DATA_EXFILTRATION,
+            Severity.CRITICAL,
+        ),
         _implementation(
             "MDBLOCK_PYTHON_EVAL_EXEC",
             "behavioral",

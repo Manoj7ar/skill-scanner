@@ -1810,6 +1810,38 @@ rules:
       enabled: true
     description: "Tainted data in bash code block"
 
+  # Cross-file correlations. The analyzer builds these IDs from the
+  # correlation type, so they are listed in python_rule_inventory.
+  BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN:
+    source: python
+    analyzer: behavioral
+    category: data_exfiltration
+    taxonomy: AISubtech-8.2.3
+    severity: CRITICAL
+    knobs:
+      enabled: true
+    description: "Data collection and network transmission split across skill files"
+
+  BEHAVIOR_CROSSFILE_CREDENTIAL_NETWORK_SEPARATION:
+    source: python
+    analyzer: behavioral
+    category: data_exfiltration
+    taxonomy: AISubtech-14.1.1
+    severity: HIGH
+    knobs:
+      enabled: true
+    description: "Credential access and network transmission placed in different skill files"
+
+  BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION:
+    source: python
+    analyzer: behavioral
+    category: data_exfiltration
+    taxonomy: AISubtech-8.2.3
+    severity: CRITICAL
+    knobs:
+      enabled: true
+    description: "Environment variable access combined with network transmission across skill files"
+
   MDBLOCK_PYTHON_EVAL_EXEC:
     source: python
     analyzer: behavioral
